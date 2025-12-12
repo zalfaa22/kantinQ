@@ -13,7 +13,6 @@ function Card() {
     });
     setHasilfilter(filterData);
   };
-  console.log(keyword);
 
   useEffect(() => {
     handlefilter();
@@ -29,10 +28,12 @@ function Card() {
 
   return (
     <>
-      <div className="p-7 text-black z-[2] mt-24">
-        <h1 className="text-2xl font-bold text-center">Popular Products</h1>
+      <div className="p-7 text-black mt-10">
+        <h1 className="text-4xl font-extrabold text-center text-gradient bg-gradient-to-r from-pink-500 via-red-500 to-yellow-400 bg-clip-text text-transparent">
+         Popular Menu
+        </h1>
       </div>
-      <div className="templateContainer">
+      <div className="templateContainer mb-10 -mt-7">
         <div className="template_Container items-center justify-center grid relative grid-cols-[repeat(4,1fr)] mx-auto my-0 px-[5%] p-[2%]">
           {hasilFilter.length > 0
             ? hasilFilter
@@ -42,41 +43,55 @@ function Card() {
                     : products
                 )
                 .map((item) => (
-                  <Link
-                    href={`/${item.id}`}
-                    key={item.id}
-                  >
-                    <div className="template bg-white border-0 justify-center items-center m-5 p-5 rounded-[5px] border-solid border-[#a7a7a7] hover:transition-[0.4s] hover:shadow-[0_10px_40px_0_rgba(0,0,0,0.4)] hover:z-[3] hover:scale-110">
-                      <img
-                        src={item.image}
-                        alt=""
-                        className="h-[200px] w-[200px] border mt-[5px] mb-5 mx-1 rounded-[10px] "
-                      />
-                      <h3 className="card-name font-bold mb-3">{item.name}</h3>
-                      <p className="card-text ">{item.description}</p>
+                  <Link href={`/${item.id}`} key={item.id}>
+                    <div className="template bg-white rounded-3xl shadow-lg p-5 m-5 flex flex-col items-center hover:shadow-2xl hover:scale-105 transition-transform duration-500 cursor-pointer">
+                      <div className="w-[200px] h-[200px] overflow-hidden rounded-2xl mb-4">
+                        <img
+                          src={item.image}
+                          alt={item.name}
+                          className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                        />
+                      </div>
+                      <h3 className="card-name font-extrabold text-lg mb-2 text-gray-800 group-hover:text-pink-500 transition-colors">
+                        {item.name}
+                      </h3>
+                      <p className="card-text text-gray-500 text-sm mb-3 text-center">
+                        {item.description}
+                      </p>
+                      <p className="price font-bold text-red-500 text-lg">
+                        Rp {Number(item.price).toLocaleString("id-ID")}
+                      </p>
                     </div>
                   </Link>
                 ))
             : data
                 .filter((val) => {
-                  if (searchTerm == "") {
+                  if (searchTerm == "") return val;
+                  else if (val.name.toLowerCase().includes(searchTerm.toLowerCase()))
                     return val;
-                  } else if (
-                    val.name.toLowerCase().includes(searchTerm.toLowerCase())
-                  ) {
-                    return val;
-                  }
                 })
-                .map((val) => {
-                  return (
-                    <div className="template" key={val.id}>
-                      <img src={val.image} alt="" />
-                      <h3 className="card-name">{val.name}</h3>
-                      <p className="card-text">{val.description}</p>
-                      <p className="price">Rp {val.price}</p>
+                .map((val) => (
+                  <Link href={`/${val.id}`} key={val.id}>
+                    <div className="template bg-white rounded-3xl shadow-lg p-5 m-5 flex flex-col items-center hover:shadow-2xl hover:scale-105 transition-transform duration-500 cursor-pointer">
+                      <div className="w-[200px] h-[200px] overflow-hidden rounded-2xl mb-4">
+                        <img
+                          src={val.image}
+                          alt={val.name}
+                          className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
+                        />
+                      </div>
+                      <h3 className="card-name font-extrabold text-lg mb-2 text-gray-800 group-hover:text-pink-500 transition-colors">
+                        {val.name}
+                      </h3>
+                      <p className="card-text text-gray-500 text-sm mb-3 text-center">
+                        {val.description}
+                      </p>
+                      <p className="price font-bold text-red-500 text-lg">
+                        Rp {Number(val.price).toLocaleString("id-ID")}
+                      </p>
                     </div>
-                  );
-                })}
+                  </Link>
+                ))}
         </div>
       </div>
     </>
