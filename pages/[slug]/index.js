@@ -87,7 +87,7 @@ function Detail() {
             className="mt-5 w-full bg-gradient-to-r from-pink-500 via-red-500 to-yellow-400 text-white py-3 rounded-lg font-semibold hover:scale-105 transform transition-all flex justify-center items-center gap-2 text-sm"
           >
             <Image src="/icon-cart.svg" width={16} height={16} alt="Cart Icon" />
-            Add to Cart ({qty})
+            Pesan Sekarang ({qty})
           </button>
         </div>
 

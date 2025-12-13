@@ -28,6 +28,15 @@ export default function HistoryPage() {
     loadHistory();
   };
 
+  const markAsCancelled = (orderId) => {
+    let orders = JSON.parse(localStorage.getItem("orderHistory") || "[]");
+    orders = orders.map((order) =>
+      order.id === orderId ? { ...order, status: "Dibatalkan" } : order
+    );
+    localStorage.setItem("orderHistory", JSON.stringify(orders));
+    loadHistory();
+  };
+
   if (history.length === 0) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">
@@ -59,10 +68,32 @@ export default function HistoryPage() {
 
             {/* DETAILS */}
             <div className="flex-1 flex flex-col gap-1">
-              <h2 className="font-bold text-lg md:text-xl text-gray-900">{item.name}</h2>
-              <p className="text-sm text-gray-600">Qty: <span className="font-semibold">{item.qty}</span></p>
-              <p className="text-sm text-gray-600">Total: <span className="font-semibold">Rp {item.total.toLocaleString("id-ID")}</span></p>
-              <p className="text-xs text-gray-400">{new Date(item.date).toLocaleString("id-ID")}</p>
+              <h2 className="font-bold text-lg md:text-xl text-gray-900">
+                {item.name}
+              </h2>
+              <p className="text-sm text-gray-600">
+                Qty: <span className="font-semibold">{item.qty}</span>
+              </p>
+              <p className="text-sm text-gray-600">
+                Total:{" "}
+                <span className="font-semibold">
+                  Rp {item.total.toLocaleString("id-ID")}
+                </span>
+              </p>
+              <p className="text-xs text-gray-400">
+                {new Date(item.date).toLocaleString("id-ID")}
+              </p>
+
+              {item.status === "Menunggu" && (
+                <div className="flex gap-2 mt-2">
+                  <button
+                    onClick={() => markAsCancelled(item.id)}
+                    className="px-4 py-2 bg-red-500 hover:bg-red-600 text-white font-semibold rounded-xl transition"
+                  >
+                    Batalkan Pesanan
+                  </button>
+                </div>
+              )}
 
               {item.status === "Ready" && (
                 <button
@@ -85,6 +116,8 @@ export default function HistoryPage() {
                       ? "bg-yellow-200 text-yellow-800"
                       : item.status === "Ready"
                       ? "bg-blue-200 text-blue-800"
+                      : item.status === "Dibatalkan"
+                      ? "bg-red-200 text-red-800"
                       : "bg-green-200 text-green-800"
                   }`}
               >

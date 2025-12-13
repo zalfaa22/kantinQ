@@ -1,10 +1,35 @@
-import { useState } from "react";
+"use client";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/router";
 
 export default function Login() {
   const router = useRouter();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+
+  // Buat default users saat pertama kali buka web
+  useEffect(() => {
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+
+    // Daftar user default
+    const defaultUsers = [
+      { username: "kantinmelati", password: "melati123", role: "seller" },
+      { username: "kantinnusantara", password: "nusantara123", role: "seller" },
+      { username: "customer", password: "customer123", role: "buyer" },
+    ];
+
+    // Tambahkan jika belum ada
+    defaultUsers.forEach((defaultUser) => {
+      const exists = users.find((u) => u.username === defaultUser.username);
+      if (!exists) {
+        users.push(defaultUser);
+        console.log("User default ditambahkan:", defaultUser.username);
+      }
+    });
+
+    // Simpan kembali ke localStorage
+    localStorage.setItem("users", JSON.stringify(users));
+  }, []);
 
   const handleLogin = (e) => {
     e.preventDefault();
@@ -16,11 +41,12 @@ export default function Login() {
     );
 
     if (!found) {
-      alert("Akun tidak ditemukan! Silakan register.");
-      router.push("/register");
+      alert("Login gagal! Username atau password salah. Silakan coba lagi.");
+    //   router.push("/register");
       return;
     }
 
+    // Simpan user yang login
     localStorage.setItem(
       "loggedInUser",
       JSON.stringify({
@@ -29,7 +55,7 @@ export default function Login() {
       })
     );
 
-    router.push("/");
+    router.push("/"); // redirect ke home
   };
 
   return (

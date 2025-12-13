@@ -9,21 +9,30 @@ export default function Register() {
   const [role, setRole] = useState("buyer"); // default pembeli
 
   const handleRegister = (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    const users = JSON.parse(localStorage.getItem("users")) || [];
+  const users = JSON.parse(localStorage.getItem("users")) || [];
 
-    const exists = users.find((u) => u.username === username);
-    if (exists) return alert("Username sudah dipakai!");
+  // Validasi username
+  const exists = users.find((u) => u.username === username);
+  if (exists) {
+    return alert("Username sudah terdaftar! Silakan gunakan username lain.");
+  }
 
-    const newUser = { username, password, role };
-    users.push(newUser);
+  // Validasi panjang password
+  if (password.length < 6) {
+    return alert("Password minimal 6 karakter.");
+  }
 
-    localStorage.setItem("users", JSON.stringify(users));
+  const newUser = { username, password, role };
+  users.push(newUser);
 
-    alert("Berhasil daftar! Silakan login.");
-    router.push("/login");
-  };
+  localStorage.setItem("users", JSON.stringify(users));
+
+  alert("Berhasil daftar! Silakan login.");
+  router.push("/login");
+};
+
 
   return (
     <main

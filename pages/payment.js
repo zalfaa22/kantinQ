@@ -8,26 +8,29 @@ function getMergedItem(id) {
   const serverData = data;
 
   // Ambil data lokal
-  const localData = typeof window !== "undefined" 
-    ? JSON.parse(localStorage.getItem("menus") || "[]") 
-    : [];
+  const localData =
+    typeof window !== "undefined"
+      ? JSON.parse(localStorage.getItem("menus") || "[]")
+      : [];
 
   // 1. Prioritaskan item lokal
-  const merged = serverData.map(server => {
-    const local = localData.find(l => l.id === server.id);
+  const merged = serverData.map((server) => {
+    const local = localData.find((l) => l.id === server.id);
     return local ? local : server;
   });
 
   // 2. Tambahkan menu baru (yang tidak ada di server)
   merged.push(
-    ...localData.filter(local => !serverData.some(server => server.id === local.id))
+    ...localData.filter(
+      (local) => !serverData.some((server) => server.id === local.id)
+    )
   );
 
   // 3. Hilangkan soft-deleted
-  const visible = merged.filter(item => item.isDeleted !== true);
+  const visible = merged.filter((item) => item.isDeleted !== true);
 
   // 4. Cari item berdasarkan ID
-  return visible.find(e => e.id === Number(id)) || null;
+  return visible.find((e) => e.id === Number(id)) || null;
 }
 
 export default function PaymentPage() {
@@ -169,19 +172,82 @@ export default function PaymentPage() {
               { value: "ewallet", label: "E-Wallet (Dana/OVO/Gopay)" },
               { value: "cod", label: "Cash on Delivery" },
             ].map((method) => (
-              <label
-                key={method.value}
-                className="flex items-center gap-3 cursor-pointer p-3 border rounded-lg hover:bg-gray-50"
-              >
-                <input
-                  type="radio"
-                  name="payment"
-                  value={method.value}
-                  checked={paymentMethod === method.value}
-                  onChange={(e) => setPaymentMethod(e.target.value)}
-                />
-                {method.label}
-              </label>
+              <div key={method.value}>
+                <label className="flex items-center gap-3 cursor-pointer p-3 border rounded-lg hover:bg-gray-50">
+                  <input
+                    type="radio"
+                    name="payment"
+                    value={method.value}
+                    checked={paymentMethod === method.value}
+                    onChange={(e) => setPaymentMethod(e.target.value)}
+                  />
+                  {method.label}
+                </label>
+
+                {/* Deskripsi / hiasan */}
+                {paymentMethod === method.value && (
+                  <div className="mt-2 p-3 bg-gray-50 rounded-lg border border-gray-200">
+                    {method.value === "qris" && (
+                      <div className="flex flex-col items-center">
+                        <p className="text-sm mb-2">
+                          Scan QR ini untuk membayar:
+                        </p>
+                        <img
+                          src="/qris-sample.png"
+                          alt="QRIS"
+                          className="w-32 h-32"
+                        />
+                      </div>
+                    )}
+                    {method.value === "bank" && (
+                      <div>
+                        <p className="text-sm">Transfer ke rekening berikut:</p>
+                        <p className="font-semibold mt-1">
+                          BCA 123-456-7890 a.n. KantinQ
+                        </p>
+                      </div>
+                    )}
+                    {method.value === "ewallet" && (
+                      <div className="space-y-2">
+                        <p className="text-sm">
+                          Bayar melalui E-Wallet (Dana / OVO / Gopay):
+                        </p>
+                        <ul className="list-disc list-inside text-sm text-gray-600">
+                          <li>Dana: 0812-3456-7890 a.n. KantinQ</li>
+                          <li>OVO: 0812-3456-7890 a.n. KantinQ</li>
+                          <li>Gopay: 0812-3456-7890 a.n. KantinQ</li>
+                        </ul>
+                        <div className="flex gap-3 mt-1">
+                          <img
+                            src="/dana.png"
+                            alt="Dana"
+                            className="w-10 h-10"
+                          />
+                          <img src="/ovo.png" alt="OVO" className="w-10 h-10" />
+                          <img
+                            src="/gopay.png"
+                            alt="Gopay"
+                            className="w-10 h-10"
+                          />
+                        </div>
+                      </div>
+                    )}
+
+                    {method.value === "cod" && (
+                      <div>
+                        <p className="text-sm">
+                          Bayar tunai saat pesanan diterima.
+                        </p>
+                        <img
+                          src="/cash.png"
+                          alt="Cash"
+                          className="w-12 h-12 mt-1"
+                        />
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
             ))}
           </div>
         </div>

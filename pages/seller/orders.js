@@ -34,7 +34,7 @@ export default function SellerOrders() {
 
   if (orders.length === 0) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 mt-24">
+      <div className="min-h-screen flex items-center justify-center bg-gray-50 pt-24">
         <p className="text-gray-500 text-lg">Belum ada pesanan masuk</p>
       </div>
     );
@@ -63,7 +63,9 @@ export default function SellerOrders() {
 
             {/* DETAILS */}
             <div className="flex-1 flex flex-col gap-1 sm:gap-2">
-              <h2 className="font-bold text-lg md:text-xl text-gray-800">{item.name}</h2>
+              <h2 className="font-bold text-lg md:text-xl text-gray-800">
+                {item.name}
+              </h2>
               <p className="text-sm text-gray-600">
                 Qty: <span className="font-semibold">{item.qty}</span>
               </p>
@@ -119,6 +121,10 @@ export default function SellerOrders() {
                       ? "bg-gray-200 text-gray-700"
                       : item.status === "Diproses"
                       ? "bg-yellow-200 text-yellow-800"
+                      : item.status === "Ready"
+                      ? "bg-blue-200 text-blue-800"
+                      : item.status === "Dibatalkan"
+                      ? "bg-red-200 text-red-800"
                       : "bg-green-200 text-green-800"
                   }`}
               >
