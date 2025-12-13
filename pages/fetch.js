@@ -2,7 +2,8 @@ function Try({ posts }) {
   return (
     <ul>
       {posts.map((post) => (
-        <li>{post.email}</li>
+        // Tambahkan key unik
+        <li key={post.id}>{post.email}</li>
       ))}
     </ul>
   );
@@ -19,7 +20,14 @@ export async function getStaticProps() {
       },
     };
   } catch (error) {
-    console.log("error");
+    console.error("Fetch error:", error);
+
+    // Pastikan tetap mengembalikan props agar build tidak gagal
+    return {
+      props: {
+        posts: [],
+      },
+    };
   }
 }
 
