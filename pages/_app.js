@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
+import Head from "next/head";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import "../styles/globals.css";
@@ -30,6 +31,13 @@ function MyApp({ Component, pageProps }) {
 
   return (
     <>
+    <Head>
+        <title>KantinQ</title>
+        <meta name="description" content="Aplikasi KantinQ" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="icon" href="/food-food.png" />
+      </Head>
+
       {showLayout && <Navbar />}
 
       <Component {...pageProps} />
